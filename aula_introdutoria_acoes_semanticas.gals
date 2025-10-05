@@ -1,0 +1,44 @@
+#Options
+GenerateScanner = true
+GenerateParser = true
+Language = Java
+ScannerName = Lexico
+ParserName = Sintatico
+SemanticName = Semantico
+Package = gals
+ScannerCaseSensitive = true
+ScannerTable = Compact
+Input = Stream
+Parser = SLR
+#RegularDefinitions
+
+#Tokens
+: [\ \n\t\r]+
+SOMA      : \+
+SUB       : \-
+MULT      : \*
+DIV       : "/"
+EXP       : \^
+LOG       : "log"
+ABRIR_P   : \(
+FECHAR_P  : \)
+ATRIBUIR  : "="
+FIM       : ";"
+SHOW      : "show"
+NUM       : [0-1]+	
+VAR       : [A-Za-z]+
+
+#NonTerminals
+<S>
+<comando>
+<somasub>
+<multdiv>
+<explog>
+<parenteses>
+#Grammar
+<S>          ::= <S><comando> | <comando>;
+<comando>    ::= VAR #10 ATRIBUIR <somasub> FIM #9 | SHOW ABRIR_P <somasub> FECHAR_P FIM #8 | <somasub>;
+<somasub>    ::= <somasub> SOMA <multdiv> #2 | <somasub> SUB <multdiv> #5 | <multdiv>;
+<multdiv>    ::= <multdiv> MULT <explog> #3 | <multdiv> DIV <explog> #6 | <explog>;
+<explog>     ::= <parenteses> EXP <parenteses> #7 | LOG <parenteses> #11 | <parenteses>;
+<parenteses> ::= ABRIR_P <somasub> FECHAR_P | NUM #1 | VAR #4;
